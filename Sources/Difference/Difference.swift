@@ -64,11 +64,13 @@ extension Difference {
         switch polarity {
         case nil:
             return 0
+
         case .positive:
             guard magnitude.value.rawValue <= UInt(Int.max) else {
                 throw .unrepresentable
             }
             return Int(magnitude.value.rawValue)
+
         case .negative:
             let intMinimumMagnitude = UInt(Int.max) + 1
             guard magnitude.value.rawValue <= intMinimumMagnitude else {
