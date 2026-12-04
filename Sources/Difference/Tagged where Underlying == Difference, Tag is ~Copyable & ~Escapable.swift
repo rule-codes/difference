@@ -8,6 +8,12 @@ extension Tagged where Underlying == Difference, Tag: ~Copyable & ~Escapable {
         self.init(_unchecked: Difference(exactly: value))
     }
 
+    @available(*, deprecated, renamed: "init(exactly:)")
+    @inlinable
+    public init(_ value: Int) {
+        self.init(exactly: value)
+    }
+
     @inlinable
     public init<C: Carrier.`Protocol`<Cardinal>>(_ count: C) where C.Domain == Tag {
         self.init(_unchecked: .positive(.init(count.cardinal)))

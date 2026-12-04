@@ -46,6 +46,12 @@ extension Difference {
                 .positive(Magnitude(Cardinal(UInt(value))))
             }
     }
+
+    @available(*, deprecated, renamed: "init(exactly:)")
+    @inlinable
+    public init(_ value: Int) {
+        self.init(exactly: value)
+    }
 }
 
 extension Difference {
