@@ -12,13 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Difference", targets: ["Difference"]),
-
-        .library(
-            name: "Difference Foundation Integration",
-            targets: ["Difference Foundation Integration"]
-        ),
-        .library(name: "Difference Test Support", targets: ["Difference Test Support"]),
+        .library(name: "Difference", targets: ["Difference"])
     ],
     traits: [
         .trait(name: "Tagged", description: "Tagged integration")
@@ -78,21 +72,6 @@ let package = Package(
                 )
             ]
         ),
-
-        .target(
-            name: "Difference Foundation Integration",
-            dependencies: [
-                .target(name: "Difference")
-            ],
-            path: "Sources/Difference Foundation Integration"
-        ),
-        .target(
-            name: "Difference Test Support",
-            dependencies: [
-                .target(name: "Difference")
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "Difference Tests",
             dependencies: [
@@ -105,7 +84,6 @@ let package = Package(
                 .product(name: "Carrier", package: "carrier"),
                 .product(name: "Polarity", package: "polarity"),
                 .product(name: "Tagged", package: "tagged"),
-                .target(name: "Difference Test Support"),
             ],
             path: "Tests/Difference Tests",
             resources: [.copy("Fixtures")],

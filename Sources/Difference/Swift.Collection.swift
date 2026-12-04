@@ -26,6 +26,8 @@ extension Swift::Collection {
     }
 
     @inlinable
+    // swift-linter:disable:next compound identifier
+    // REASON: mirrors `Swift.Collection.formIndex(_:offsetBy:)`; this overload takes a typed offset.
     public func formIndex(
         _ i: inout Self.Index,
         offsetBy distance: some Carrier.`Protocol`<Difference>
@@ -38,6 +40,8 @@ extension Swift::Collection {
 
     @discardableResult
     @inlinable
+    // swift-linter:disable:next compound identifier
+    // REASON: mirrors `Swift.Collection.formIndex(_:offsetBy:limitedBy:)`; this overload takes a typed offset.
     public func formIndex(
         _ i: inout Self.Index,
         offsetBy distance: some Carrier.`Protocol`<Difference>,

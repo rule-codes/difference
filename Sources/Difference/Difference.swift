@@ -14,10 +14,6 @@ public struct Difference: Sendable {
 }
 
 extension Difference {
-    public typealias Magnitude = Magnitude::Magnitude<Cardinal>
-}
-
-extension Difference {
 
     @inlinable
     public static func positive(_ magnitude: Magnitude) -> Self {
@@ -42,7 +38,7 @@ extension Difference {
     public var magnitude: Magnitude { _magnitude }
 
     @inlinable
-    public init(_ value: Int) {
+    public init(exactly value: Int) {
         self =
             if value < 0 {
                 .negative(Magnitude(Cardinal(value.magnitude)))
@@ -57,28 +53,6 @@ extension Difference {
     public enum Error: Swift::Error, Hashable, Sendable {
         case overflow
         case unrepresentable
-    }
-
-    @inlinable
-    public func intValue() throws(Error) -> Int {
-        switch polarity {
-        case nil:
-            return 0
-
-        case .positive:
-            guard magnitude.value.rawValue <= UInt(Int.max) else {
-                throw .unrepresentable
-            }
-            return Int(magnitude.value.rawValue)
-
-        case .negative:
-            let intMinimumMagnitude = UInt(Int.max) + 1
-            guard magnitude.value.rawValue <= intMinimumMagnitude else {
-                throw .unrepresentable
-            }
-            if magnitude.value.rawValue == intMinimumMagnitude { return Int.min }
-            return -Int(magnitude.value.rawValue)
-        }
     }
 }
 
@@ -127,6 +101,6 @@ extension Difference: Swift::ExpressibleByIntegerLiteral {
     @_disfavoredOverload
     @inlinable
     public init(integerLiteral value: Int) {
-        self.init(value)
+        self.init(exactly: value)
     }
 }

@@ -89,13 +89,13 @@ extension `Difference Tests` {
 
         @Test
         func `Int conversion is exact at both boundaries`() throws {
-            #expect(try Difference(Int.max).intValue() == Int.max)
-            #expect(try Difference(Int.min).intValue() == Int.min)
+            #expect(try Int(Difference(exactly: Int.max)) == Int.max)
+            #expect(try Int(Difference(exactly: Int.min)) == Int.min)
             #expect(throws: Difference.Error.unrepresentable) {
-                try Difference.positive(Difference.Magnitude(Cardinal(UInt(Int.max) + 1))).intValue()
+                try Int(Difference.positive(Difference.Magnitude(Cardinal(UInt(Int.max) + 1))))
             }
             #expect(throws: Difference.Error.unrepresentable) {
-                try Difference.negative(Difference.Magnitude(Cardinal(UInt(Int.max) + 2))).intValue()
+                try Int(Difference.negative(Difference.Magnitude(Cardinal(UInt(Int.max) + 2))))
             }
         }
 
@@ -120,11 +120,11 @@ extension `Difference Tests` {
             let maximum = Difference.Magnitude(Cardinal(UInt.max))
             let values: [Difference] = [
                 .negative(maximum),
-                Difference(Int.min),
+                Difference(exactly: Int.min),
                 Difference(-1),
                 .zero,
                 .one,
-                Difference(Int.max),
+                Difference(exactly: Int.max),
                 .positive(maximum),
             ]
             let maximumMagnitude = Int128(UInt.max)

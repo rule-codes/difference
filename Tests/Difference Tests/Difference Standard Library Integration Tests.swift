@@ -16,13 +16,13 @@ extension `Difference Standard Library Integration Tests` {
 
         @Test
         func `exact Int conversion covers both boundaries`() throws {
-            #expect(Int(exactly: Difference(Int.min)) == Int.min)
-            #expect(Int(exactly: Difference(Int.max)) == Int.max)
+            #expect(Int(exactly: Difference(exactly: Int.min)) == Int.min)
+            #expect(Int(exactly: Difference(exactly: Int.max)) == Int.max)
             #expect(Int(exactly: Difference.zero) == 0)
             #expect(Int(exactly: .positive(Difference.Magnitude(Cardinal(UInt(Int.max) + 1)))) == nil)
             #expect(Int(exactly: .negative(Difference.Magnitude(Cardinal(UInt(Int.max) + 2)))) == nil)
-            #expect(try Difference(Int.min).intValue() == Int.min)
-            #expect(try Difference(Int.max).intValue() == Int.max)
+            #expect(try Int(Difference(exactly: Int.min)) == Int.min)
+            #expect(try Int(Difference(exactly: Int.max)) == Int.max)
         }
 
         @Test
@@ -81,8 +81,8 @@ extension `Difference Standard Library Integration Tests` {
                 Difference.zero,
                 .one,
                 Difference(-1),
-                Difference(Int.min),
-                Difference(Int.max),
+                Difference(exactly: Int.min),
+                Difference(exactly: Int.max),
                 .positive(Difference.Magnitude(Cardinal(UInt.max))),
                 .negative(Difference.Magnitude(Cardinal(UInt.max))),
             ])
