@@ -18,6 +18,7 @@ let package = Package(
         .trait(name: "Tagged", description: "Tagged integration")
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/diagnostic", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/addition",
             branch: "main"
@@ -84,6 +85,7 @@ let package = Package(
                 .product(name: "Carrier", package: "carrier"),
                 .product(name: "Polarity", package: "polarity"),
                 .product(name: "Tagged", package: "tagged"),
+                .product(name: "Diagnostic Test Support", package: "diagnostic"),
             ],
             path: "Tests/Difference Tests",
             resources: [.copy("Fixtures")],
