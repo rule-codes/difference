@@ -1,6 +1,6 @@
 # difference
 
-Use this package when you need a signed offset between two counts or positions, for example moving an index backwards or forwards, where a negative answer is valid and the full unsigned range must stay reachable in both directions. Start from `Difference`, and wrap it in a `Carrier.Protocol` type or `Tagged` when the offset belongs to a domain. When the offset can never be negative and `end` behind `start` is a fault, use `Distance` from swift-distance instead. For a plain unsigned count, use `Cardinal` from cardinal.
+Use this package when you need a signed offset between two counts or positions, for example moving an index backwards or forwards, where a negative answer is valid and the full unsigned range must stay reachable in both directions. Start from `Difference`, and wrap it in a `Carrier.Protocol` type or `Tagged` when the offset belongs to a domain. When the offset can never be negative and `end` behind `start` is a fault, use `Distance` from difference instead. For a plain unsigned count, use `Cardinal` from cardinal.
 
 ## Laws
 
