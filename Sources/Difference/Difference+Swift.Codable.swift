@@ -32,7 +32,7 @@ import Polarity
         public func encode(to encoder: any Encoder) throws {
             var values = encoder.container(keyedBy: CodingKeys.self)
             try values.encodeIfPresent(polarity, forKey: .polarity)
-            try values.encode(magnitude.value.rawValue, forKey: .magnitude)
+            try values.encode(UInt(magnitude.value), forKey: .magnitude)
         }
     }
 #endif

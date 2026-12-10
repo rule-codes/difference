@@ -7,7 +7,7 @@
         @inlinable
         public init(_ offset: Tagged<Tag, Difference>) throws(Cardinal.Error) {
             guard offset.underlying >= .zero else {
-                throw .negativeMagnitude(offset.underlying.magnitude.value.rawValue)
+                throw .negativeMagnitude(UInt(offset.underlying.magnitude.value))
             }
             self.init(_unchecked: offset.underlying.magnitude.value)
         }

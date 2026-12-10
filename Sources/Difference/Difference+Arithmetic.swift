@@ -18,9 +18,9 @@ extension Property where Tag == Addition, Base == Difference {
     public func exact(_ other: Base) throws(Difference.Error) -> Base {
         do {
             let result = try Addition.Signed.exact(
-                lhsMagnitude: base.magnitude.value.rawValue,
+                lhsMagnitude: UInt(base.magnitude.value),
                 lhsPolarity: base.polarity ?? .positive,
-                rhsMagnitude: other.magnitude.value.rawValue,
+                rhsMagnitude: UInt(other.magnitude.value),
                 rhsPolarity: other.polarity ?? .positive
             )
             return Difference(
@@ -33,9 +33,9 @@ extension Property where Tag == Addition, Base == Difference {
     @inlinable
     public func saturating(_ other: Base) -> Base {
         let result = Addition.Signed.saturating(
-            lhsMagnitude: base.magnitude.value.rawValue,
+            lhsMagnitude: UInt(base.magnitude.value),
             lhsPolarity: base.polarity ?? .positive,
-            rhsMagnitude: other.magnitude.value.rawValue,
+            rhsMagnitude: UInt(other.magnitude.value),
             rhsPolarity: other.polarity ?? .positive
         )
         return Difference(
@@ -50,9 +50,9 @@ extension Property where Tag == Subtraction, Base == Difference {
     public func exact(_ other: Base) throws(Difference.Error) -> Base {
         do {
             let result = try Subtraction.Signed.exact(
-                lhsMagnitude: base.magnitude.value.rawValue,
+                lhsMagnitude: UInt(base.magnitude.value),
                 lhsPolarity: base.polarity ?? .positive,
-                rhsMagnitude: other.magnitude.value.rawValue,
+                rhsMagnitude: UInt(other.magnitude.value),
                 rhsPolarity: other.polarity ?? .positive
             )
             return Difference(
@@ -65,9 +65,9 @@ extension Property where Tag == Subtraction, Base == Difference {
     @inlinable
     public func saturating(_ other: Base) -> Base {
         let result = Subtraction.Signed.saturating(
-            lhsMagnitude: base.magnitude.value.rawValue,
+            lhsMagnitude: UInt(base.magnitude.value),
             lhsPolarity: base.polarity ?? .positive,
-            rhsMagnitude: other.magnitude.value.rawValue,
+            rhsMagnitude: UInt(other.magnitude.value),
             rhsPolarity: other.polarity ?? .positive
         )
         return Difference(

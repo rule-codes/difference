@@ -23,7 +23,7 @@ import Magnitude
             _ value: consuming Self
         ) -> AtomicRepresentation {
             let sign: UInt128 = value.polarity == .negative ? 1 : 0
-            let bits = (UInt128(value.magnitude.value.rawValue) << 1) | sign
+            let bits = (UInt128(UInt(value.magnitude.value)) << 1) | sign
             return UInt128.encodeAtomicRepresentation(bits)
         }
 

@@ -2,13 +2,13 @@ public import Cardinal
 public import Magnitude
 public import Polarity
 
-public struct Difference: Sendable {
+@frozen public struct Difference: Sendable {
     private let _polarity: Polarity
 
     private let _magnitude: Magnitude
 
     public init(polarity: Polarity, magnitude: Magnitude) {
-        self._polarity = magnitude.value.rawValue == 0 ? .positive : polarity
+        self._polarity = UInt(magnitude.value) == 0 ? .positive : polarity
         self._magnitude = magnitude
     }
 }
@@ -32,7 +32,7 @@ extension Difference {
     public static var one: Self { .positive(Magnitude(Cardinal(1 as UInt))) }
 
     public var polarity: Polarity? {
-        magnitude.value.rawValue == 0 ? nil : _polarity
+        UInt(magnitude.value) == 0 ? nil : _polarity
     }
 
     public var magnitude: Magnitude { _magnitude }
@@ -56,7 +56,7 @@ extension Difference {
 
 extension Difference {
 
-    public enum Error: Swift::Error, Hashable, Sendable {
+    @frozen public enum Error: Swift::Error, Hashable, Sendable {
         case overflow
         case unrepresentable
     }

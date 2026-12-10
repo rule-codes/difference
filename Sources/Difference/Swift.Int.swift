@@ -9,19 +9,19 @@ extension Swift::Int {
             self = 0
 
         case .positive:
-            guard difference.magnitude.value.rawValue <= UInt(Int.max) else {
+            guard UInt(difference.magnitude.value) <= UInt(Int.max) else {
                 throw .unrepresentable
             }
-            self = Int(difference.magnitude.value.rawValue)
+            self = Int(UInt(difference.magnitude.value))
 
         case .negative:
             let minimum = UInt(Int.max) + 1
-            guard difference.magnitude.value.rawValue <= minimum else {
+            guard UInt(difference.magnitude.value) <= minimum else {
                 throw .unrepresentable
             }
             self =
-                difference.magnitude.value.rawValue == minimum
-                ? Int.min : -Int(difference.magnitude.value.rawValue)
+                UInt(difference.magnitude.value) == minimum
+                ? Int.min : -Int(UInt(difference.magnitude.value))
         }
     }
 
