@@ -7,6 +7,8 @@ extension Swift::UnsafeMutableRawPointer {
         guard let offset = Int(exactly: offset.difference) else {
             preconditionFailure("Difference is not representable as Int")
         }
+        // SAFETY: an overload of the standard library's advanced(by:) that takes a typed offset; it
+        // converts the offset to Int exactly and forwards, so it adds no pointer arithmetic of its own.
         return unsafe self.advanced(by: offset)
     }
 

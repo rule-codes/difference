@@ -96,20 +96,6 @@ let package = Package(
                 )
             ]
         ),
-        .testTarget(
-            name: "Difference Checked Arithmetic Migration Tests",
-            dependencies: [
-                .target(name: "Difference")
-            ],
-            path: "Tests/Difference Checked Arithmetic Migration Tests"
-        ),
-        .testTarget(
-            name: "Difference Hash Migration Tests",
-            dependencies: [
-                .target(name: "Difference")
-            ],
-            path: "Tests/Difference Hash Migration Tests"
-        ),
     ],
     swiftLanguageModes: [.v6]
 )

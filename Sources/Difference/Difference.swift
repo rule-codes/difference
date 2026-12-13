@@ -1,6 +1,9 @@
+public import Addition
 public import Cardinal
 public import Magnitude
 public import Polarity
+public import Property
+public import Subtraction
 
 @frozen public struct Difference: Sendable {
     private let _polarity: Polarity
@@ -45,20 +48,6 @@ extension Difference {
             } else {
                 .positive(Magnitude(Cardinal(UInt(value))))
             }
-    }
-
-    @available(*, deprecated, renamed: "init(exactly:)")
-    @inlinable
-    public init(_ value: Int) {
-        self.init(exactly: value)
-    }
-}
-
-extension Difference {
-
-    @frozen public enum Error: Swift::Error, Hashable, Sendable {
-        case overflow
-        case unrepresentable
     }
 }
 
@@ -109,4 +98,45 @@ extension Difference: Swift::ExpressibleByIntegerLiteral {
     public init(integerLiteral value: Int) {
         self.init(exactly: value)
     }
+}
+
+extension Difference {
+    @inlinable
+    public var add: Property<Addition, Self> { Property(self) }
+
+    @inlinable
+    public var subtract: Property<Subtraction, Self> { Property(self) }
+}
+
+extension Difference {
+
+    @inlinable
+    public static prefix func - (value: Self) -> Self {
+        guard let polarity = value.polarity else { return .zero }
+        return Self(polarity: polarity.opposite, magnitude: value.magnitude)
+    }
+
+    @inlinable
+    public static func + (lhs: Self, rhs: Self) -> Self {
+        do {
+            return try lhs.add.exact(rhs)
+        } catch {
+            preconditionFailure("Difference overflow in addition")
+        }
+    }
+
+    @inlinable
+    public static func - (lhs: Self, rhs: Self) -> Self {
+        do {
+            return try lhs.subtract.exact(rhs)
+        } catch {
+            preconditionFailure("Difference overflow in subtraction")
+        }
+    }
+
+    @inlinable
+    public static func += (lhs: inout Self, rhs: Self) { lhs = lhs + rhs }
+
+    @inlinable
+    public static func -= (lhs: inout Self, rhs: Self) { lhs = lhs - rhs }
 }

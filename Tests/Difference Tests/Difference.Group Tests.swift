@@ -1,16 +1,14 @@
 import Difference
 import Testing
 
-enum `Difference Tests` {}
-
 extension `Difference Tests` {
     @Suite
-    struct Test {
+    struct `Checked arithmetic` {
         @Suite struct Unit {}
     }
 }
 
-extension `Difference Tests`.Test.Unit {
+extension `Difference Tests`.`Checked arithmetic`.Unit {
     @Test
     func `identity is zero`() throws {
         #expect(Difference.zero.polarity == nil)
