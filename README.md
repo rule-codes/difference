@@ -1,16 +1,39 @@
 # difference
 
-Use this package when you need a signed offset between two counts or positions, for example moving an index backwards or forwards, where a negative answer is valid and the full unsigned range must stay reachable in both directions. Start from `Difference`, and wrap it in a `Carrier.Protocol` type or `Tagged` when the offset belongs to a domain. When the offset can never be negative and `end` behind `start` is a fault, use `Distance` from difference instead. For a plain unsigned count, use `Cardinal` from cardinal.
+Use this package when you need a signed offset between two counts or positions, for example moving an index backwards or forwards, where a negative answer is valid and the full unsigned range must stay reachable in both directions.
 
-## Laws
+Class: atom.
 
-- A `Difference` is a sign and a `Cardinal` magnitude, so it spans −`UInt.max` through +`UInt.max`. That is wider than `Int` on both sides.
-- Zero has no sign. `polarity` is `nil` exactly when the magnitude is zero, and building a zero with a negative polarity gives the same value as `Difference.zero`.
-- Under `add`, differences form a commutative group. `Difference.zero` is the identity, and negation is the inverse.
-- `add.exact` and `subtract.exact` return the true integer result whenever it lies within ±`UInt.max`, and throw otherwise. `add.saturating` and `subtract.saturating` clamp to ±`UInt.max`.
-- Ordering is numeric. Every negative value is below zero, every positive value is above it, and a larger magnitude means further from zero.
-- Converting to `Int` is exact. `Difference(exactly: Int.min)` and `Difference(exactly: Int.max)` round-trip. `Difference(exactly:)` takes every `Int`. A magnitude outside the `Int` range on its side is unrepresentable: `Int(_:)` throws `Difference.Error.unrepresentable`, and `Int(exactly:)` returns `nil`.
-- The collection index and raw-pointer adapters convert the offset with `Int(exactly:)`. They trap when it does not fit, and keep the sign.
-- When encoded, `polarity` is omitted exactly when the magnitude is zero. Decoding rejects a signed zero and an unsigned non-zero value.
-- The atomic representation round-trips every value, including ±`UInt.max`.
-- A count converts into an offset only within the same domain. The result has the count's magnitude and positive polarity, or no polarity for zero. An offset converts back into a `Cardinal` count only when it is not negative.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/difference", branch: "main")`
+- `.product(name: "Difference", package: "difference")`
+
+## Products
+
+- `Difference` (library)
+
+## Traits
+
+- `Tagged`
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### Difference
+
+- `Difference` (struct)
+- `Difference.AtomicRepresentation` (typealias)
+- `Difference.Change` (enum)
+- `Difference.Error` (enum)
+- `Difference.Magnitude` (typealias)
+- `Difference.Underlying` (typealias)
