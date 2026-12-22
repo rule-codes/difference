@@ -33,10 +33,7 @@ import Magnitude
         ) -> Self {
             let bits = UInt128.decodeAtomicRepresentation(representation)
             let encodedMagnitude = bits >> 1
-            precondition(
-                encodedMagnitude <= UInt128(UInt.max),
-                "Invalid Difference atomic representation"
-            )
+            precondition(encodedMagnitude <= UInt128(UInt.max))
             let magnitude = Difference.Magnitude(Cardinal(UInt(encodedMagnitude)))
             return Difference(
                 polarity: bits & 1 == 0 ? .positive : .negative,

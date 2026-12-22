@@ -8,7 +8,7 @@ extension Swift::Collection {
         offsetBy distance: some Carrier.`Protocol`<Difference>
     ) -> Self.Index {
         guard let distance = Int(exactly: distance.difference) else {
-            preconditionFailure("Difference is not representable as Int")
+            preconditionFailure()
         }
         return self.index(i, offsetBy: distance)
     }
@@ -20,7 +20,7 @@ extension Swift::Collection {
         limitedBy limit: Self.Index
     ) -> Self.Index? {
         guard let distance = Int(exactly: distance.difference) else {
-            preconditionFailure("Difference is not representable as Int")
+            preconditionFailure()
         }
         return self.index(i, offsetBy: distance, limitedBy: limit)
     }
@@ -33,7 +33,7 @@ extension Swift::Collection {
         offsetBy distance: some Carrier.`Protocol`<Difference>
     ) {
         guard let distance = Int(exactly: distance.difference) else {
-            preconditionFailure("Difference is not representable as Int")
+            preconditionFailure()
         }
         self.formIndex(&i, offsetBy: distance)
     }
@@ -48,7 +48,7 @@ extension Swift::Collection {
         limitedBy limit: Self.Index
     ) -> Bool {
         guard let distance = Int(exactly: distance.difference) else {
-            preconditionFailure("Difference is not representable as Int")
+            preconditionFailure()
         }
         return self.formIndex(&i, offsetBy: distance, limitedBy: limit)
     }

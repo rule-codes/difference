@@ -93,3 +93,65 @@ extension `Difference Standard Library Integration Tests` {
         #endif
     }
 }
+
+extension `Difference Standard Library Integration Tests` {
+    @Suite
+    struct Carriers {
+
+        @Test
+        func `a carrier of a difference does the arithmetic of its difference`() {
+            #expect(Offset.zero.difference == .zero)
+            #expect(Offset.one.difference == .one)
+            #expect((Offset(Difference(3)) + Offset(Difference(-5))).difference == Difference(-2))
+            #expect((Offset(Difference(3)) - Offset(Difference(-5))).difference == Difference(8))
+
+            var offset = Offset(Difference(10))
+            offset += Offset(Difference(4))
+            #expect(offset.difference == Difference(14))
+            offset -= Offset(Difference(20))
+            #expect(offset.difference == Difference(-6))
+        }
+
+        @Test
+        func `differences subtract and accumulate`() {
+            var value = Difference(2) - Difference(7)
+            #expect(value == Difference(-5))
+            value += Difference(8)
+            #expect(value == Difference(3))
+            value -= Difference(4)
+            #expect(value == Difference(-1))
+        }
+
+        @Test
+        func `saturating arithmetic stops at the largest magnitude`() {
+            let most = Offset(.positive(Difference.Magnitude(Cardinal(UInt.max))))
+            let least = Offset(.negative(Difference.Magnitude(Cardinal(UInt.max))))
+
+            #expect(most.add.saturating(Offset.one).difference == most.difference)
+            #expect(least.subtract.saturating(Offset.one).difference == least.difference)
+            #expect(most.difference.add.saturating(.one) == most.difference)
+            #expect(least.difference.subtract.saturating(.one) == least.difference)
+            #expect(Difference.zero.add.saturating(.zero) == .zero)
+            #expect(Difference.zero.subtract.saturating(.zero) == .zero)
+        }
+
+        @Test
+        func `a carrier converts to Int only where it is representable`() {
+            let beyond = Offset(.positive(Difference.Magnitude(Cardinal(UInt.max))))
+
+            #expect(Int(exactly: Offset(Difference(-3))) == -3)
+            #expect(Int(exactly: beyond) == nil)
+        }
+
+        @Test
+        func `a collection index moves by a signed offset up to its limit`() {
+            let values = Array(0..<10)
+            var index = values.startIndex
+
+            #expect(values.formIndex(&index, offsetBy: Offset(Difference(3)), limitedBy: values.endIndex))
+            #expect(index == 3)
+            #expect(!values.formIndex(&index, offsetBy: Offset(Difference(20)), limitedBy: values.endIndex))
+            #expect(index == values.endIndex)
+        }
+    }
+}

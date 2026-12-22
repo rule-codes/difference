@@ -121,7 +121,7 @@ extension Difference {
         do {
             return try lhs.add.exact(rhs)
         } catch {
-            preconditionFailure("Difference overflow in addition")
+            preconditionFailure()
         }
     }
 
@@ -130,7 +130,7 @@ extension Difference {
         do {
             return try lhs.subtract.exact(rhs)
         } catch {
-            preconditionFailure("Difference overflow in subtraction")
+            preconditionFailure()
         }
     }
 

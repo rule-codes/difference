@@ -5,7 +5,7 @@ extension Swift::UnsafeRawPointer {
     @inlinable
     public func advanced(by offset: some Carrier.`Protocol`<Difference>) -> Self {
         guard let offset = Int(exactly: offset.difference) else {
-            preconditionFailure("Difference is not representable as Int")
+            preconditionFailure()
         }
         // SAFETY: an overload of the standard library's advanced(by:) that takes a typed offset; it
         // converts the offset to Int exactly and forwards, so it adds no pointer arithmetic of its own.
@@ -18,7 +18,7 @@ extension Swift::UnsafeRawPointer {
         as type: T.Type
     ) -> T {
         guard let offset = Int(exactly: offset.difference) else {
-            preconditionFailure("Difference is not representable as Int")
+            preconditionFailure()
         }
         return unsafe self.load(fromByteOffset: offset, as: type)
     }
