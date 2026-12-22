@@ -39,8 +39,10 @@ func `a tagged offset is made from an Int or a count, and gives a count only whe
     let counted = Tagged<Element, Difference>(Count(Cardinal(4 as UInt)))
 
     #expect(counted == offset)
-    #expect(try Tagged<Element, Cardinal>(offset).underlying == Cardinal(4 as UInt))
-    #expect(throws: Cardinal.Error.negativeMagnitude(4)) {
-        try Tagged<Element, Cardinal>(Tagged<Element, Difference>(exactly: -4))
-    }
+    #if Tagged
+        #expect(try Tagged<Element, Cardinal>(offset).underlying == Cardinal(4 as UInt))
+        #expect(throws: Cardinal.Error.negativeMagnitude(4)) {
+            try Tagged<Element, Cardinal>(Tagged<Element, Difference>(exactly: -4))
+        }
+    #endif
 }

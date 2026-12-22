@@ -5,7 +5,7 @@ public import Polarity
 public import Property
 public import Subtraction
 
-@frozen public struct Difference: Sendable {
+@frozen public struct Difference {
     private let _polarity: Polarity
 
     private let _magnitude: Magnitude
