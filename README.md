@@ -11,6 +11,12 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.package(url: "https://github.com/rule-codes/difference", branch: "main")`
 - `.product(name: "Difference", package: "difference")`
 
+SwiftPM knows a package by the last part of its address, so an app that takes this package, directly or through another, and also wants krzysztofzablocki/Difference must take krzysztofzablocki/Difference as a copy or fork under another name and give its `Difference` module an alias with `moduleAliases`.
+
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
+
 ## Products
 
 - `Difference` (library)
