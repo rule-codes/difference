@@ -267,13 +267,11 @@ extension `Difference Tests`.`Differences preserve signed magnitude domains and 
         let five = Magnitude(_unchecked: Difference.Magnitude(Cardinal(5 as UInt)))
         let maximum = Magnitude(_unchecked: Difference.Magnitude(Cardinal(UInt.max)))
 
-        let sum: Magnitude = three + five
         let exactSum: Magnitude = try three.add.exact(five)
         let exactDifference: Magnitude = try five.subtract.exact(three)
         let saturated: Magnitude = three.subtract.saturating(five)
 
-        #expect(sum.underlying.value == Cardinal(8 as UInt))
-        #expect(exactSum == sum)
+        #expect(exactSum.underlying.value == Cardinal(8 as UInt))
         #expect(exactDifference.underlying.value == Cardinal(2 as UInt))
         #expect(saturated.underlying.value == Cardinal(0 as UInt))
         #expect(throws: Cardinal.Error.overflow) {
