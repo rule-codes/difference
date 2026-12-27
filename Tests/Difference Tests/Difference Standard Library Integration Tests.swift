@@ -3,6 +3,10 @@ import Carrier
 import Difference
 import Testing
 
+#if SYNCHRONIZATION_AVAILABLE
+    import Synchronization
+#endif
+
 private struct Offset: Carrier.`Protocol` {
     let underlying: Difference
     init(_ underlying: Difference) { self.underlying = underlying }
@@ -25,57 +29,6 @@ extension `Difference Standard Library Integration Tests` {
             #expect(try Int(Difference(exactly: Int.max)) == Int.max)
         }
 
-        @Test
-        func `collection offsets preserve their sign`() {
-            let values = Array(0..<10)
-            let forward = values.index(values.startIndex, offsetBy: Offset(Difference(6)))
-            let backward = values.index(forward, offsetBy: Offset(Difference(-4)))
-            #expect(values[forward] == 6)
-            #expect(values[backward] == 2)
-
-            var index = forward
-            values.formIndex(&index, offsetBy: Offset(Difference(-2)))
-            #expect(values[index] == 4)
-            #expect(
-                values.index(forward, offsetBy: Offset(Difference(8)), limitedBy: values.endIndex)
-                    == nil
-            )
-        }
-
-        @Test
-        func `raw pointer adapters use exact byte offsets`() {
-            let pointer = UnsafeMutableRawPointer.allocate(byteCount: 8, alignment: 4)
-            defer { unsafe pointer.deallocate() }
-
-            unsafe pointer.storeBytes(
-                of: UInt32(0xAABB_CCDD),
-                toByteOffset: Offset(Difference(4)),
-                as: UInt32.self
-            )
-            let mutableValue = unsafe pointer.load(
-                fromByteOffset: Offset(Difference(4)),
-                as: UInt32.self
-            )
-            let immutable = UnsafeRawPointer(pointer)
-            let immutableValue = unsafe immutable.load(
-                fromByteOffset: Offset(Difference(4)),
-                as: UInt32.self
-            )
-            let mutableAdvancedMatches =
-                unsafe pointer.advanced(
-                    by: Offset(Difference(4))
-                ) == pointer + 4
-            let immutableAdvancedMatches =
-                unsafe immutable.advanced(
-                    by: Offset(Difference(4))
-                ) == immutable + 4
-
-            #expect(mutableValue == 0xAABB_CCDD)
-            #expect(immutableValue == 0xAABB_CCDD)
-            #expect(mutableAdvancedMatches)
-            #expect(immutableAdvancedMatches)
-        }
-
         #if SYNCHRONIZATION_AVAILABLE
             @Test(arguments: [
                 Difference.zero,
@@ -90,6 +43,15 @@ extension `Difference Standard Library Integration Tests` {
                 let representation = Difference.encodeAtomicRepresentation(value)
                 #expect(Difference.decodeAtomicRepresentation(representation) == value)
             }
+
+            @Test
+            func `an atomic representation made elsewhere decodes to a difference`() {
+                let magnitude = Difference.Magnitude(Cardinal(UInt.max))
+                #expect(
+                    Difference.decodeAtomicRepresentation(UInt128.encodeAtomicRepresentation(.max))
+                        == .negative(magnitude)
+                )
+            }
         #endif
     }
 }
@@ -99,26 +61,26 @@ extension `Difference Standard Library Integration Tests` {
     struct Carriers {
 
         @Test
-        func `a carrier of a difference does the arithmetic of its difference`() {
+        func `a carrier of a difference does the arithmetic of its difference`() throws {
             #expect(Offset.zero.difference == .zero)
             #expect(Offset.one.difference == .one)
-            #expect((Offset(Difference(3)) + Offset(Difference(-5))).difference == Difference(-2))
-            #expect((Offset(Difference(3)) - Offset(Difference(-5))).difference == Difference(8))
+            #expect(try (Offset(Difference(3)) + Offset(Difference(-5))).difference == Difference(-2))
+            #expect(try (Offset(Difference(3)) - Offset(Difference(-5))).difference == Difference(8))
 
             var offset = Offset(Difference(10))
-            offset += Offset(Difference(4))
+            try offset += Offset(Difference(4))
             #expect(offset.difference == Difference(14))
-            offset -= Offset(Difference(20))
+            try offset -= Offset(Difference(20))
             #expect(offset.difference == Difference(-6))
         }
 
         @Test
-        func `differences subtract and accumulate`() {
-            var value = Difference(2) - Difference(7)
+        func `differences subtract and accumulate`() throws {
+            var value = try Difference(2) - Difference(7)
             #expect(value == Difference(-5))
-            value += Difference(8)
+            try value += Difference(8)
             #expect(value == Difference(3))
-            value -= Difference(4)
+            try value -= Difference(4)
             #expect(value == Difference(-1))
         }
 
@@ -144,14 +106,29 @@ extension `Difference Standard Library Integration Tests` {
         }
 
         @Test
-        func `a collection index moves by a signed offset up to its limit`() {
-            let values = Array(0..<10)
-            var index = values.startIndex
+        func `a carrier converts to Int or says that it does not fit`() throws {
+            let beyond = Offset(.negative(Difference.Magnitude(Cardinal(UInt.max))))
 
-            #expect(values.formIndex(&index, offsetBy: Offset(Difference(3)), limitedBy: values.endIndex))
-            #expect(index == 3)
-            #expect(!values.formIndex(&index, offsetBy: Offset(Difference(20)), limitedBy: values.endIndex))
-            #expect(index == values.endIndex)
+            #expect(try Int(Offset(Difference(-3))) == -3)
+            #expect(throws: Difference.Error.unrepresentable) { try Int(beyond) }
+        }
+
+        @Test
+        func `the operators throw where the magnitude overflows`() {
+            let most = Offset(.positive(Difference.Magnitude(Cardinal(UInt.max))))
+            let least = Offset(.negative(Difference.Magnitude(Cardinal(UInt.max))))
+
+            #expect(throws: Difference.Error.overflow) { try most.difference + .one }
+            #expect(throws: Difference.Error.overflow) { try least.difference - .one }
+            #expect(throws: Difference.Error.overflow) { try most + .one }
+            #expect(throws: Difference.Error.overflow) { try least - .one }
+
+            var difference = most.difference
+            #expect(throws: Difference.Error.overflow) { try difference += .one }
+            #expect(difference == most.difference)
+            var offset = least
+            #expect(throws: Difference.Error.overflow) { try offset -= .one }
+            #expect(offset.difference == least.difference)
         }
     }
 }

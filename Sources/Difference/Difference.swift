@@ -117,26 +117,18 @@ extension Difference {
     }
 
     @inlinable
-    public static func + (lhs: Self, rhs: Self) -> Self {
-        do {
-            return try lhs.add.exact(rhs)
-        } catch {
-            preconditionFailure()
-        }
+    public static func + (lhs: Self, rhs: Self) throws(Error) -> Self {
+        try lhs.add.exact(rhs)
     }
 
     @inlinable
-    public static func - (lhs: Self, rhs: Self) -> Self {
-        do {
-            return try lhs.subtract.exact(rhs)
-        } catch {
-            preconditionFailure()
-        }
+    public static func - (lhs: Self, rhs: Self) throws(Error) -> Self {
+        try lhs.subtract.exact(rhs)
     }
 
     @inlinable
-    public static func += (lhs: inout Self, rhs: Self) { lhs = lhs + rhs }
+    public static func += (lhs: inout Self, rhs: Self) throws(Error) { lhs = try lhs + rhs }
 
     @inlinable
-    public static func -= (lhs: inout Self, rhs: Self) { lhs = lhs - rhs }
+    public static func -= (lhs: inout Self, rhs: Self) throws(Error) { lhs = try lhs - rhs }
 }

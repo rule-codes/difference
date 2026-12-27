@@ -12,26 +12,29 @@ import Polarity
 
         public init(from decoder: any Decoder) throws {
             let values = try decoder.container(keyedBy: CodingKeys.self)
-            let polarity = try values.decodeIfPresent(Polarity.self, forKey: .polarity)
-            let rawMagnitude = try values.decode(UInt.self, forKey: .magnitude)
-            let isZero = rawMagnitude == 0
-            guard isZero == (polarity == nil) else {
+            let magnitude = Magnitude(Cardinal(try values.decode(UInt.self, forKey: .magnitude)))
+            guard UInt(magnitude.value) == 0 else {
+                self.init(
+                    polarity: try values.decode(Polarity.self, forKey: .polarity),
+                    magnitude: magnitude
+                )
+                return
+            }
+            guard try !values.contains(.polarity) || values.decode(Polarity?.self, forKey: .polarity) == nil else {
                 throw DecodingError.dataCorruptedError(
                     forKey: .polarity,
                     in: values,
-                    debugDescription:
-                        "Difference polarity must be nil exactly when magnitude is zero"
+                    debugDescription: "Difference polarity must be nil when magnitude is zero"
                 )
             }
-            self.init(
-                polarity: polarity ?? .positive,
-                magnitude: Magnitude(Cardinal(rawMagnitude))
-            )
+            self = .positive(magnitude)
         }
 
         public func encode(to encoder: any Encoder) throws {
             var values = encoder.container(keyedBy: CodingKeys.self)
-            try values.encodeIfPresent(polarity, forKey: .polarity)
+            if let polarity {
+                try values.encode(polarity, forKey: .polarity)
+            }
             try values.encode(UInt(magnitude.value), forKey: .magnitude)
         }
     }

@@ -23,7 +23,7 @@ import Magnitude
             _ value: consuming Self
         ) -> AtomicRepresentation {
             let sign: UInt128 = value.polarity == .negative ? 1 : 0
-            let bits = (UInt128(UInt(value.magnitude.value)) << 1) | sign
+            let bits = sign << UInt.bitWidth | UInt128(UInt(value.magnitude.value))
             return UInt128.encodeAtomicRepresentation(bits)
         }
 
@@ -32,12 +32,9 @@ import Magnitude
             _ representation: consuming AtomicRepresentation
         ) -> Self {
             let bits = UInt128.decodeAtomicRepresentation(representation)
-            let encodedMagnitude = bits >> 1
-            precondition(encodedMagnitude <= UInt128(UInt.max))
-            let magnitude = Difference.Magnitude(Cardinal(UInt(encodedMagnitude)))
             return Difference(
-                polarity: bits & 1 == 0 ? .positive : .negative,
-                magnitude: magnitude
+                polarity: bits >> UInt.bitWidth == 0 ? .positive : .negative,
+                magnitude: Difference.Magnitude(Cardinal(UInt(truncatingIfNeeded: bits)))
             )
         }
     }

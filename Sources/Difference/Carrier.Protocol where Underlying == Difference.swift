@@ -18,20 +18,20 @@ extension Carrier.`Protocol` where Underlying == Difference {
     public static prefix func - (value: Self) -> Self { Self(-value.difference) }
 
     @inlinable
-    public static func + (lhs: Self, rhs: Self) -> Self {
-        Self(lhs.difference + rhs.difference)
+    public static func + (lhs: Self, rhs: Self) throws(Difference.Error) -> Self {
+        Self(try lhs.difference + rhs.difference)
     }
 
     @inlinable
-    public static func - (lhs: Self, rhs: Self) -> Self {
-        Self(lhs.difference - rhs.difference)
+    public static func - (lhs: Self, rhs: Self) throws(Difference.Error) -> Self {
+        Self(try lhs.difference - rhs.difference)
     }
 
     @inlinable
-    public static func += (lhs: inout Self, rhs: Self) { lhs = lhs + rhs }
+    public static func += (lhs: inout Self, rhs: Self) throws(Difference.Error) { lhs = try lhs + rhs }
 
     @inlinable
-    public static func -= (lhs: inout Self, rhs: Self) { lhs = lhs - rhs }
+    public static func -= (lhs: inout Self, rhs: Self) throws(Difference.Error) { lhs = try lhs - rhs }
 
     @inlinable
     public var add: Property<Addition, Self> { Property(self) }

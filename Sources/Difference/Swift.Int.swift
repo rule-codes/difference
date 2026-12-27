@@ -9,19 +9,17 @@ extension Swift::Int {
             self = 0
 
         case .positive:
-            guard UInt(difference.magnitude.value) <= UInt(Int.max) else {
+            guard let value = Int(exactly: UInt(difference.magnitude.value)) else {
                 throw .unrepresentable
             }
-            self = Int(UInt(difference.magnitude.value))
+            self = value
 
         case .negative:
-            let minimum = UInt(Int.max) + 1
-            guard UInt(difference.magnitude.value) <= minimum else {
+            let magnitude = UInt(difference.magnitude.value)
+            guard magnitude <= Int.min.magnitude else {
                 throw .unrepresentable
             }
-            self =
-                UInt(difference.magnitude.value) == minimum
-                ? Int.min : -Int(UInt(difference.magnitude.value))
+            self = Int(bitPattern: 0 &- magnitude)
         }
     }
 
@@ -36,6 +34,12 @@ extension Swift::Int {
 }
 
 extension Swift::Int {
+    @inlinable
+    public init<D: Carrier.`Protocol`>(_ displacement: D) throws(Difference.Error)
+    where D.Underlying == Difference {
+        try self.init(displacement.difference)
+    }
+
     @inlinable
     public init?<D: Carrier.`Protocol`>(exactly displacement: D)
     where D.Underlying == Difference {

@@ -50,6 +50,34 @@ extension `Difference Tests` {
         }
 
         @Test
+        func `differences order as the integers do`() {
+            let values = [Int.min, -2, -1, 0, 1, 2, Int.max]
+            for lhs in values {
+                for rhs in values {
+                    let less = Difference(exactly: lhs) < Difference(exactly: rhs)
+                    #expect(less == (lhs < rhs), "\(lhs) < \(rhs)")
+                }
+            }
+        }
+
+        @Test(arguments: [
+            (Difference.zero, #"{"magnitude":0}"#),
+            (Difference(5), #"{"magnitude":5,"polarity":{"positive":{}}}"#),
+            (Difference(-5), #"{"magnitude":5,"polarity":{"negative":{}}}"#),
+        ])
+        func `a difference is written as its magnitude and polarity`(value: Difference, json: String) throws {
+            let encoder = JSONEncoder()
+            encoder.outputFormatting = .sortedKeys
+            #expect(String(decoding: try encoder.encode(value), as: UTF8.self) == json)
+        }
+
+        @Test
+        func `an explicit null polarity reads as zero`() throws {
+            let data = Data(#"{"magnitude":0,"polarity":null}"#.utf8)
+            #expect(try JSONDecoder().decode(Difference.self, from: data) == .zero)
+        }
+
+        @Test
         func `literal comparison and Codable preserve semantic values`() throws {
             let literal: Difference = -42
             #expect(literal < .zero)

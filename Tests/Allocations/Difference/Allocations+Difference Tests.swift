@@ -129,6 +129,16 @@
         }
 
         @Test
+        func `Swift::Int.init(_:)`() {
+            Self.record("Swift::Int.init(_:)", expected: 0) {
+                do throws(Difference.Error) {
+                    Benchmark.consume(try Int(Self.differenceMinusThree))
+                    Benchmark.consume(try Int(Self.differenceOffsetTwo))
+                } catch {}
+            }
+        }
+
+        @Test
         func `Tagged.init(_:)`() {
             Self.record("Tagged.init(_:)", expected: 0) {
                 Benchmark.consume(Offset(Self.differenceCount))
@@ -176,14 +186,20 @@
         @Test
         func `Carrier.Protocol.+(_:_:)`() {
             Self.record("Carrier.`Protocol`.+(_:_:)", expected: 0) {
-                Benchmark.consume(Self.differenceOffsetTwo + Self.differenceOffsetOne)
+                do throws(Difference.Error) {
+                    Benchmark.consume(try Self.differenceOffsetTwo + Self.differenceOffsetOne)
+                    Benchmark.consume(try Self.differenceTwo + Self.differenceMinusThree)
+                } catch {}
             }
         }
 
         @Test
         func `Carrier.Protocol.-(_:_:)`() {
             Self.record("Carrier.`Protocol`.-(_:_:)", expected: 0) {
-                Benchmark.consume(Self.differenceOffsetTwo - Self.differenceOffsetOne)
+                do throws(Difference.Error) {
+                    Benchmark.consume(try Self.differenceOffsetTwo - Self.differenceOffsetOne)
+                    Benchmark.consume(try Self.differenceTwo - Self.differenceMinusThree)
+                } catch {}
             }
         }
 
@@ -191,7 +207,7 @@
         func `Carrier.Protocol.+=(_:_:)`() {
             Self.record("Carrier.`Protocol`.+=(_:_:)", expected: 0) {
                 var offset = Self.differenceOffsetTwo
-                offset += Self.differenceOffsetOne
+                do throws(Difference.Error) { try offset += Self.differenceOffsetOne } catch {}
                 Benchmark.consume(offset)
             }
         }
@@ -200,7 +216,7 @@
         func `Carrier.Protocol.-=(_:_:)`() {
             Self.record("Carrier.`Protocol`.-=(_:_:)", expected: 0) {
                 var offset = Self.differenceOffsetTwo
-                offset -= Self.differenceOffsetOne
+                do throws(Difference.Error) { try offset -= Self.differenceOffsetOne } catch {}
                 Benchmark.consume(offset)
             }
         }
@@ -216,91 +232,6 @@
         func `Carrier.Protocol.subtract`() {
             Self.record("Carrier.`Protocol`.subtract", expected: 0) {
                 Benchmark.consume(Self.differenceOffsetTwo.subtract)
-            }
-        }
-
-        @Test
-        func `Swift::Collection.index(_:offsetBy:)`() {
-            Self.record("Swift::Collection.index(_:offsetBy:)", expected: 0) {
-                Benchmark.consume(Self.differenceArray.index(0, offsetBy: Self.differenceOffsetTwo))
-            }
-        }
-
-        @Test
-        func `Swift::Collection.index(_:offsetBy:limitedBy:)`() {
-            Self.record("Swift::Collection.index(_:offsetBy:limitedBy:)", expected: 0) {
-                Benchmark.consume(Self.differenceArray.index(0, offsetBy: Self.differenceOffsetTwo, limitedBy: 3))
-            }
-        }
-
-        @Test
-        func `Swift::Collection.formIndex(_:offsetBy:)`() {
-            Self.record("Swift::Collection.formIndex(_:offsetBy:)", expected: 0) {
-                var index = 0
-                Self.differenceArray.formIndex(&index, offsetBy: Self.differenceOffsetTwo)
-                Benchmark.consume(index)
-            }
-        }
-
-        @Test
-        func `Swift::Collection.formIndex(_:offsetBy:limitedBy:)`() {
-            Self.record("Swift::Collection.formIndex(_:offsetBy:limitedBy:)", expected: 0) {
-                var index = 0
-                Benchmark.consume(Self.differenceArray.formIndex(&index, offsetBy: Self.differenceOffsetTwo, limitedBy: 3))
-                Benchmark.consume(index)
-            }
-        }
-
-        @Test
-        func `Swift::UnsafeRawPointer.advanced(by:)`() {
-            Self.differenceArray.withUnsafeBytes { bytes in
-                let base = bytes.baseAddress!
-                Self.record("Swift::UnsafeRawPointer.advanced(by:)", expected: 0) {
-                    Benchmark.consume(base.advanced(by: Self.differenceOffsetTwo))
-                }
-            }
-        }
-
-        @Test
-        func `Swift::UnsafeRawPointer.load(fromByteOffset:as:)`() {
-            Self.differenceArray.withUnsafeBytes { bytes in
-                let base = bytes.baseAddress!
-                Self.record("Swift::UnsafeRawPointer.load(fromByteOffset:as:)", expected: 0) {
-                    Benchmark.consume(base.load(fromByteOffset: Self.differenceOffsetOne, as: UInt8.self))
-                }
-            }
-        }
-
-        @Test
-        func `Swift::UnsafeMutableRawPointer.advanced(by:)`() {
-            var array = Self.differenceArray
-            array.withUnsafeMutableBytes { bytes in
-                let base = bytes.baseAddress!
-                Self.record("Swift::UnsafeMutableRawPointer.advanced(by:)", expected: 0) {
-                    Benchmark.consume(base.advanced(by: Self.differenceOffsetTwo))
-                }
-            }
-        }
-
-        @Test
-        func `Swift::UnsafeMutableRawPointer.load(fromByteOffset:as:)`() {
-            var array = Self.differenceArray
-            array.withUnsafeMutableBytes { bytes in
-                let base = bytes.baseAddress!
-                Self.record("Swift::UnsafeMutableRawPointer.load(fromByteOffset:as:)", expected: 0) {
-                    Benchmark.consume(base.load(fromByteOffset: Self.differenceOffsetOne, as: UInt8.self))
-                }
-            }
-        }
-
-        @Test
-        func `Swift::UnsafeMutableRawPointer.storeBytes(of:toByteOffset:as:)`() {
-            var array = Self.differenceArray
-            array.withUnsafeMutableBytes { bytes in
-                let base = bytes.baseAddress!
-                Self.record("Swift::UnsafeMutableRawPointer.storeBytes(of:toByteOffset:as:)", expected: 0) {
-                    base.storeBytes(of: 9 as UInt8, toByteOffset: Self.differenceOffsetOne, as: UInt8.self)
-                }
             }
         }
     }
