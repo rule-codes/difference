@@ -156,6 +156,13 @@
         }
 
         @Test
+        func `an offset from a count that a carrier holds`() {
+            Self.record("Tagged.init(_: C)", expected: 0) {
+                Benchmark.consume(Offset(Self.differenceCount))
+            }
+        }
+
+        @Test
         func `Carrier.Protocol.difference`() {
             Self.record("Carrier.`Protocol`.difference", expected: 0) {
                 Benchmark.consume(Self.differenceOffsetTwo.difference)
