@@ -11,12 +11,12 @@
 
         static let differenceTwo = Difference(exactly: 2)
         static let differenceMinusThree = Difference(exactly: -3)
-        static let differenceCardinal = Cardinal(5 as UInt)
-        static let differenceMagnitude = Difference.Magnitude(Cardinal(7 as UInt))
+        static let differenceCardinal = Cardinal(5)
+        static let differenceMagnitude = Difference.Magnitude(7)
         static let differencePolarity = Polarity.negative
         static let differenceOffsetTwo = Offset(exactly: 2)
         static let differenceOffsetOne = Offset(exactly: 1)
-        static let differenceCount = Tagged<Domain, Cardinal>(Cardinal(4 as UInt))
+        static let differenceCount = Tagged<Domain, Cardinal>(4)
         static let differenceArray = [10, 20, 30, 40]
 
         @Test

@@ -34,7 +34,7 @@ import Magnitude
             let bits = UInt128.decodeAtomicRepresentation(representation)
             return Difference(
                 polarity: bits >> UInt.bitWidth == 0 ? .positive : .negative,
-                magnitude: Difference.Magnitude(Cardinal(UInt(truncatingIfNeeded: bits)))
+                magnitude: Difference.Magnitude(UInt(truncatingIfNeeded: bits))
             )
         }
     }

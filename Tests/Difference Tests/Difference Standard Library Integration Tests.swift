@@ -36,8 +36,8 @@ extension `Difference Standard Library Integration Tests` {
                 Difference(-1),
                 Difference(exactly: Int.min),
                 Difference(exactly: Int.max),
-                .positive(Difference.Magnitude(Cardinal(UInt.max))),
-                .negative(Difference.Magnitude(Cardinal(UInt.max))),
+                .positive(Difference.Magnitude(Cardinal.max)),
+                .negative(Difference.Magnitude(Cardinal.max)),
             ])
             func `atomic representation round trips the complete range`(_ value: Difference) {
                 let representation = Difference.encodeAtomicRepresentation(value)
@@ -46,7 +46,7 @@ extension `Difference Standard Library Integration Tests` {
 
             @Test
             func `an atomic representation made elsewhere decodes to a difference`() {
-                let magnitude = Difference.Magnitude(Cardinal(UInt.max))
+                let magnitude = Difference.Magnitude(Cardinal.max)
                 #expect(
                     Difference.decodeAtomicRepresentation(UInt128.encodeAtomicRepresentation(.max))
                         == .negative(magnitude)
@@ -86,8 +86,8 @@ extension `Difference Standard Library Integration Tests` {
 
         @Test
         func `saturating arithmetic stops at the largest magnitude`() {
-            let most = Offset(.positive(Difference.Magnitude(Cardinal(UInt.max))))
-            let least = Offset(.negative(Difference.Magnitude(Cardinal(UInt.max))))
+            let most = Offset(.positive(Difference.Magnitude(Cardinal.max)))
+            let least = Offset(.negative(Difference.Magnitude(Cardinal.max)))
 
             #expect(most.add.saturating(Offset.one).difference == most.difference)
             #expect(least.subtract.saturating(Offset.one).difference == least.difference)
@@ -99,7 +99,7 @@ extension `Difference Standard Library Integration Tests` {
 
         @Test
         func `a carrier converts to Int only where it is representable`() {
-            let beyond = Offset(.positive(Difference.Magnitude(Cardinal(UInt.max))))
+            let beyond = Offset(.positive(Difference.Magnitude(Cardinal.max)))
 
             #expect(Int(exactly: Offset(Difference(-3))) == -3)
             #expect(Int(exactly: beyond) == nil)
@@ -107,7 +107,7 @@ extension `Difference Standard Library Integration Tests` {
 
         @Test
         func `a carrier converts to Int or says that it does not fit`() throws {
-            let beyond = Offset(.negative(Difference.Magnitude(Cardinal(UInt.max))))
+            let beyond = Offset(.negative(Difference.Magnitude(Cardinal.max)))
 
             #expect(try Int(Offset(Difference(-3))) == -3)
             #expect(throws: Difference.Error.unrepresentable) { try Int(beyond) }
@@ -115,8 +115,8 @@ extension `Difference Standard Library Integration Tests` {
 
         @Test
         func `the operators throw where the magnitude overflows`() {
-            let most = Offset(.positive(Difference.Magnitude(Cardinal(UInt.max))))
-            let least = Offset(.negative(Difference.Magnitude(Cardinal(UInt.max))))
+            let most = Offset(.positive(Difference.Magnitude(Cardinal.max)))
+            let least = Offset(.negative(Difference.Magnitude(Cardinal.max)))
 
             #expect(throws: Difference.Error.overflow) { try most.difference + .one }
             #expect(throws: Difference.Error.overflow) { try least.difference - .one }

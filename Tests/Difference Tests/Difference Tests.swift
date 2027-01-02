@@ -20,23 +20,23 @@ extension `Difference Tests` {
         func `binary constructors are total and normalize both signs of zero`() {
             let positiveZero = Difference(
                 polarity: .positive,
-                magnitude: Difference.Magnitude(Cardinal(0 as UInt))
+                magnitude: Difference.Magnitude(0)
             )
             let negativeZero = Difference(
                 polarity: .negative,
-                magnitude: Difference.Magnitude(Cardinal(0 as UInt))
+                magnitude: Difference.Magnitude(0)
             )
 
             #expect(positiveZero == .zero)
             #expect(negativeZero == .zero)
             #expect(positiveZero.polarity == nil)
             #expect(negativeZero.polarity == nil)
-            #expect(positiveZero.magnitude == Difference.Magnitude(Cardinal(0 as UInt)))
+            #expect(positiveZero.magnitude == Difference.Magnitude(0))
         }
 
         @Test
         func `signed magnitude covers the complete UInt range`() {
-            let maximum = Difference.Magnitude(Cardinal(UInt.max))
+            let maximum = Difference.Magnitude(Cardinal.max)
             let positive = Difference.positive(maximum)
             let negative = Difference.negative(maximum)
 
@@ -87,8 +87,8 @@ extension `Difference Tests` {
                 .zero,
                 .one,
                 Difference(-1),
-                .positive(Difference.Magnitude(Cardinal(UInt.max))),
-                .negative(Difference.Magnitude(Cardinal(UInt.max))),
+                .positive(Difference.Magnitude(Cardinal.max)),
+                .negative(Difference.Magnitude(Cardinal.max)),
             ]
             for value in values {
                 let encoded = try JSONEncoder().encode(value)
@@ -129,7 +129,7 @@ extension `Difference Tests` {
 
         @Test
         func `exact and saturating arithmetic preserve full-width semantics`() throws {
-            let maximum = Difference.Magnitude(Cardinal(UInt.max))
+            let maximum = Difference.Magnitude(Cardinal.max)
             #expect(try Difference(7).add.exact(Difference(-2)) == Difference(5))
             #expect(try Difference(-7).subtract.exact(Difference(-2)) == Difference(-5))
             #expect(try Difference.positive(maximum).add.exact(.negative(maximum)) == .zero)
@@ -145,7 +145,7 @@ extension `Difference Tests` {
 
         @Test
         func `exact arithmetic agrees with an Int128 boundary oracle`() {
-            let maximum = Difference.Magnitude(Cardinal(UInt.max))
+            let maximum = Difference.Magnitude(Cardinal.max)
             let values: [Difference] = [
                 .negative(maximum),
                 Difference(exactly: Int.min),
@@ -221,7 +221,7 @@ extension `Difference Tests`.`Differences preserve signed magnitude domains and 
 
     @Test(arguments: [UInt.zero, 1, UInt(Int.max), UInt(Int.max) + 1, UInt.max])
     func `count conversion retains its complete magnitude and domain`(value: UInt) {
-        let count = Tagged<Distance, Cardinal>(_unchecked: Cardinal(value))
+        let count = Tagged<Distance, Cardinal>(value)
         let offset = Tagged<Distance, Difference>(count)
 
         #expect(offset.underlying.magnitude.value == count.underlying)
@@ -230,7 +230,7 @@ extension `Difference Tests`.`Differences preserve signed magnitude domains and 
 
     @Test
     func `custom count carriers preserve noncopyable and nonescapable domains`() {
-        let count = Count<PhantomDomain>(Cardinal(UInt.max))
+        let count = Count<PhantomDomain>(Cardinal.max)
         let offset = Tagged<PhantomDomain, Difference>(count)
 
         #expect(offset.underlying.magnitude.value.rawValue == UInt.max)
@@ -256,24 +256,24 @@ extension `Difference Tests`.`Differences preserve signed magnitude domains and 
         let nested: Tagged<Distance, Difference.Magnitude> = difference.magnitude
         let count: Tagged<Distance, Cardinal> = nested.map { $0.value }
 
-        #expect(nested.underlying == Difference.Magnitude(Cardinal(12 as UInt)))
-        #expect(count.underlying == Cardinal(12 as UInt))
+        #expect(nested.underlying == Difference.Magnitude(12))
+        #expect(count.underlying == Cardinal(12))
     }
 
     @Test
     func `nested magnitude arithmetic retains both tags`() throws {
         typealias Magnitude = Tagged<Distance, Difference.Magnitude>
-        let three = Magnitude(_unchecked: Difference.Magnitude(Cardinal(3 as UInt)))
-        let five = Magnitude(_unchecked: Difference.Magnitude(Cardinal(5 as UInt)))
-        let maximum = Magnitude(_unchecked: Difference.Magnitude(Cardinal(UInt.max)))
+        let three = Magnitude(_unchecked: Difference.Magnitude(3))
+        let five = Magnitude(_unchecked: Difference.Magnitude(5))
+        let maximum = Magnitude(_unchecked: Difference.Magnitude(Cardinal.max))
 
         let exactSum: Magnitude = try three.add.exact(five)
         let exactDifference: Magnitude = try five.subtract.exact(three)
         let saturated: Magnitude = three.subtract.saturating(five)
 
-        #expect(exactSum.underlying.value == Cardinal(8 as UInt))
-        #expect(exactDifference.underlying.value == Cardinal(2 as UInt))
-        #expect(saturated.underlying.value == Cardinal(0 as UInt))
+        #expect(exactSum.underlying.value == Cardinal(8))
+        #expect(exactDifference.underlying.value == Cardinal(2))
+        #expect(saturated.underlying.value == Cardinal.zero)
         #expect(throws: Cardinal.Error.overflow) {
             try maximum.add.exact(three)
         }

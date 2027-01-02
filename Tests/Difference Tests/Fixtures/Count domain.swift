@@ -10,5 +10,5 @@ struct First: ~Copyable, ~Escapable {}
     typealias Second = First
 #endif
 
-let count = Tagged<Second, Cardinal>(Cardinal(UInt.max))
+let count = Tagged<Second, Cardinal>(Cardinal.max)
 let offset = Tagged<First, Difference>(count)

@@ -32,7 +32,7 @@ extension Difference {
     public static var zero: Self { .positive(Magnitude(Cardinal(UInt.zero))) }
 
     @inlinable
-    public static var one: Self { .positive(Magnitude(Cardinal(1 as UInt))) }
+    public static var one: Self { .positive(Magnitude(Cardinal.one)) }
 
     public var polarity: Polarity? {
         UInt(magnitude.value) == 0 ? nil : _polarity
